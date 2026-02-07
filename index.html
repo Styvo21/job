@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxembourg Recruitment | Professional Job Application System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #0056A6;
+            --secondary-color: #ED2939;
+            --accent-color: #00A651;
+            --light-color: #F5F7FA;
+            --dark-color: #2C3E50;
+            --gray-color: #7F8C8D;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --border-radius: 8px;
+            --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: #f9f9f9;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: var(--box-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .logo i {
+            color: var(--secondary-color);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .nav-links a.active {
+            color: var(--primary-color);
+        }
+        
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+        
+        .language-selector {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .lang-btn {
+            background: none;
+            border: 1px solid #ddd;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        
+        .lang-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark-color);
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #003A75 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 40px;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        
+        /* Main Content Layout */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        
+        /* Application Form */
+        .form-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .form-container h2 {
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+        
+        .required::after {
+            content: " *";
+            color: var(--danger-color);
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(0, 86, 166, 0.1);
+        }
+        
+        .file-upload {
+            border: 2px dashed #ddd;
+            padding: 20px;
+            text-align: center;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .file-upload:hover {
+            border-color: var(--primary-color);
+            background-color: rgba(0, 86, 166, 0.02);
+        }
+        
+        .file-upload i {
+            font-size: 2rem;
+            color: var(--gray-color);
+            margin-bottom: 10px;
+        }
+        
+        .file-name {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: var(--primary-color);
+            word-break: break-all;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .checkbox-group input {
+            width: auto;
+            margin-top: 5px;
+        }
+        
+        .checkbox-group label {
+            margin-bottom: 0;
+            font-size: 0.95rem;
+        }
+        
+        .checkbox-group a {
+            color: var(--primary-color);
+        }
+        
+        .btn-submit {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: var(--border-radius);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        .btn-submit:hover {
+            background-color: #008f46;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 166, 81, 0.3);
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .info-box {
+            background-color: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .info-box h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .info-box ul {
+            list-style-type: none;
+        }
+        
+        .info-box li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        
+        .info-box li i {
+            color: var(--accent-color);
+            margin-top: 3px;
+        }
+        
+        /* Status Checker */
+        .status-checker {
+            background-color: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin-bottom: 60px;
+        }
+        
+        .status-checker h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .status-form {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .status-form input {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .btn-check {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .btn-check:hover {
+            background-color: #004a8f;
+        }
+        
+        .status-result {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            display: none;
+        }
+        
+        .status-result.under-review {
+            background-color: rgba(255, 193, 7, 0.1);
+            border-left: 4px solid var(--warning-color);
+        }
+        
+        .status-result.approved {
+            background-color: rgba(40, 167, 69, 0.1);
+            border-left: 4px solid var(--success-color);
+        }
+        
+        .status-result.rejected {
+            background-color: rgba(220, 53, 69, 0.1);
+            border-left: 4px solid var(--danger-color);
+        }
+        
+        /* Admin Dashboard */
+        .admin-section {
+            display: none;
+            background-color: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin-bottom: 60px;
+        }
+        
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .admin-controls {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .btn-admin {
+            padding: 10px 20px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+        
+        .btn-logout {
+            background-color: var(--danger-color);
+            color: white;
+        }
+        
+        .btn-export {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        .applicants-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .applicants-table th {
+            background-color: #f1f5f9;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--dark-color);
+            border-bottom: 2px solid #ddd;
+        }
+        
+        .applicants-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .status-under-review {
+            background-color: rgba(255, 193, 7, 0.2);
+            color: #856404;
+        }
+        
+        .status-approved {
+            background-color: rgba(40, 167, 69, 0.2);
+            color: #155724;
+        }
+        
+        .status-rejected {
+            background-color: rgba(220, 53, 69, 0.2);
+            color: #721c24;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-action {
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+        }
+        
+        .btn-download {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-change-status {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        /* Success Page */
+        .success-section {
+            display: none;
+            text-align: center;
+            padding: 60px 20px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin-bottom: 60px;
+        }
+        
+        .success-icon {
+            font-size: 4rem;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+        
+        .success-section h2 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .application-id {
+            font-size: 1.8rem;
+            color: var(--accent-color);
+            font-weight: 700;
+            margin: 20px 0;
+        }
+        
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #25D366;
+            color: white;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            margin-top: 30px;
+            transition: var(--transition);
+        }
+        
+        .whatsapp-btn:hover {
+            background-color: #128C7E;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links {
+            list-style-type: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .mobile-toggle {
+                display: block;
+            }
+            
+            .admin-controls {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .btn-admin {
+                width: 100%;
+            }
+            
+            .applicants-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                padding: 50px 0;
+            }
+            
+            .form-container, .status-checker, .admin-section, .success-section {
+                padding: 20px;
+            }
+            
+            .status-form {
+                flex-direction: column;
+            }
+            
+            .status-form input {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">
+                    <i class="fas fa-globe-europe"></i>
+                    <span>LuxRecruit</span>
+                </a>
+                
+                <div class="nav-links">
+                    <a href="#" class="active">Home</a>
+                    <a href="#status-checker">Check Status</a>
+                    <a href="#why-luxembourg">Why Luxembourg</a>
+                    <a href="#faq">FAQ</a>
+                    <a href="#terms">Terms</a>
+                </div>
+                
+                <div class="language-selector">
+                    <button class="lang-btn active" data-lang="en">EN</button>
+                    <button class="lang-btn" data-lang="fr">FR</button>
+                </div>
+                
+                <button class="mobile-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Find Your Dream Job in Luxembourg</h1>
+            <p>Join thousands of professionals who have built successful careers in one of Europe's most prosperous and safe countries. Start your application today!</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="main-content">
+            <!-- Job Application Form -->
+            <div class="form-container">
+                <h2>Job Application Form</h2>
+                <form id="jobApplicationForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fullName" class="required">Full Name</label>
+                            <input type="text" id="fullName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email" class="required">Email Address</label>
+                            <input type="email" id="email" required>
+                            <div id="emailError" style="color: var(--danger-color); font-size: 0.9rem; margin-top: 5px; display: none;">This email has already been used for an application.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone" class="required">Phone Number</label>
+                            <input type="tel" id="phone" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="country" class="required">Country of Residence</label>
+                            <select id="country" required>
+                                <option value="">Select Country</option>
+                                <option value="Kenya">Kenya</option>
+                                <option value="Uganda">Uganda</option>
+                                <option value="Tanzania">Tanzania</option>
+                                <option value="Rwanda">Rwanda</option>
+                                <option value="Nigeria">Nigeria</option>
+                                <option value="Ghana">Ghana</option>
+                                <option value="South Africa">South Africa</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="city" class="required">City</label>
+                            <input type="text" id="city" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="job" class="required">Job Selection</label>
+                            <select id="job" required>
+                                <option value="">Select a Job</option>
+                                <option value="Cleaners">Cleaners</option>
+                                <option value="Warehouse">Warehouse</option>
+                                <option value="Plumbers">Plumbers</option>
+                                <option value="Health Care Workers">Health Care Workers</option>
+                                <option value="Caregivers">Caregivers</option>
+                                <option value="Waiters">Waiters</option>
+                                <option value="Hostess">Hostess</option>
+                                <option value="Truck Drivers">Truck Drivers</option>
+                                <option value="Baristas">Baristas</option>
+                                <option value="Security">Security</option>
+                                <option value="Chefs">Chefs</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="cvUpload" class="required">CV/Resume (PDF/DOC/DOCX)</label>
+                            <div class="file-upload" id="cvUploadContainer">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Click to upload CV/Resume</p>
+                                <input type="file" id="cvUpload" accept=".pdf,.doc,.docx" style="display: none;" required>
+                                <div id="cvFileName" class="file-name"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="passportUpload">Passport Copy (Optional)</label>
+                            <div class="file-upload" id="passportUploadContainer">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Click to upload Passport Copy</p>
+                                <input type="file" id="passportUpload" accept=".pdf,.jpg,.jpeg,.png" style="display: none;">
+                                <div id="passportFileName" class="file-name"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="coverLetter">Cover Letter / Message (Optional)</label>
+                        <textarea id="coverLetter" rows="5" placeholder="Write your cover letter or additional message here..."></textarea>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="consent" required>
+                        <label for="consent">I agree to the <a href="#terms">Terms & Conditions</a> and consent to the processing of my personal data for recruitment purposes.</label>
+                    </div>
+                    
+                    <button type="submit" class="btn-submit">Submit Application</button>
+                </form>
+            </div>
+            
+            <!-- Sidebar Info -->
+            <div class="sidebar">
+                <div class="info-box">
+                    <h3><i class="fas fa-info-circle"></i> Application Tips</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Ensure all fields are correctly filled</li>
+                        <li><i class="fas fa-check-circle"></i> Upload CV in PDF or Word format</li>
+                        <li><i class="fas fa-check-circle"></i> Double-check your contact information</li>
+                        <li><i class="fas fa-check-circle"></i> Save your Application ID for tracking</li>
+                    </ul>
+                </div>
+                
+                <div class="info-box" id="why-luxembourg">
+                    <h3><i class="fas fa-star"></i> Why Luxembourg?</h3>
+                    <ul>
+                        <li><i class="fas fa-euro-sign"></i> Competitive salaries & benefits</li>
+                        <li><i class="fas fa-shield-alt"></i> High safety & quality of life</li>
+                        <li><i class="fas fa-heartbeat"></i> Excellent healthcare system</li>
+                        <li><i class="fas fa-graduation-cap"></i> Multilingual environment</li>
+                        <li><i class="fas fa-chart-line"></i> Strong economy & job security</li>
+                    </ul>
+                </div>
+                
+                <div class="info-box" id="faq">
+                    <h3><i class="fas fa-question-circle"></i> Quick FAQ</h3>
+                    <ul>
+                        <li><i class="fas fa-passport"></i> Visa processing: 4-8 weeks</li>
+                        <li><i class="fas fa-home"></i> Accommodation assistance provided</li>
+                        <li><i class="fas fa-plane"></i> Flight arranged upon approval</li>
+                        <li><i class="fas fa-comments"></i> French/English language support</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Application Status Checker -->
+        <div class="status-checker" id="status-checker">
+            <h2>Check Your Application Status</h2>
+            <div class="status-form">
+                <input type="text" id="statusInput" placeholder="Enter your Application ID or Email">
+                <button type="button" class="btn-check" id="checkStatusBtn">Check Status</button>
+            </div>
+            <div class="status-result" id="statusResult">
+                <h3 id="statusTitle">Application Status</h3>
+                <p id="statusMessage">Your application status will appear here.</p>
+                <p id="statusDetails"></p>
+            </div>
+        </div>
+        
+        <!-- Admin Dashboard (Hidden by default) -->
+        <div class="admin-section" id="adminDashboard">
+            <div class="admin-header">
+                <h2>Admin Dashboard - Application Management</h2>
+                <div class="admin-controls">
+                    <button class="btn-admin btn-export" id="exportBtn">
+                        <i class="fas fa-file-excel"></i> Export to Excel
+                    </button>
+                    <button class="btn-admin btn-logout" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+            
+            <table class="applicants-table">
+                <thead>
+                    <tr>
+                        <th>Application ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Country</th>
+                        <th>Job Applied</th>
+                        <th>Date Applied</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="applicantsTableBody">
+                    <!-- Applicants will be populated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Success Page (Hidden by default) -->
+        <div class="success-section" id="successPage">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Application Submitted Successfully!</h2>
+            <p>Your job application has been received and is now under review.</p>
+            <p>Please save your Application ID for future reference:</p>
+            <div class="application-id" id="applicationIdDisplay">LUX-2026-000123</div>
+            <p>Our recruitment team will contact you within 5-7 business days.</p>
+            
+            <a href="#" class="whatsapp-btn" id="whatsappBtn" target="_blank">
+                <i class="fab fa-whatsapp"></i> Chat with Agent Jecinta on WhatsApp
+            </a>
+            
+            <p style="margin-top: 30px; font-size: 0.9rem; color: var(--gray-color);">
+                Need help? Contact: +254103387012 | jecinta@luxrecruit.com
+            </p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>LuxRecruit</h3>
+                    <p>Connecting talented professionals with opportunities in Luxembourg's dynamic job market since 2015.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#status-checker">Check Application Status</a></li>
+                        <li><a href="#why-luxembourg">Why Luxembourg</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-phone"></i> +254103387012</li>
+                        <li><i class="fas fa-envelope"></i> support@luxrecruit.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Luxembourg City, Luxembourg</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column" id="terms">
+                    <h3>Legal</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Data Protection</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2026 LuxRecruit. All rights reserved. | Luxembourg Job Recruitment Agency</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mock data storage (in a real app, this would be a backend database)
+        let applications = JSON.parse(localStorage.getItem('luxrecruit_applications')) || [];
+        let nextId = applications.length > 0 ? Math.max(...applications.map(app => app.id)) + 1 : 1;
+        let isAdminLoggedIn = localStorage.getItem('luxrecruit_admin') === 'true';
+        
+        // DOM Elements
+        const jobApplicationForm = document.getElementById('jobApplicationForm');
+        const emailInput = document.getElementById('email');
+        const emailError = document.getElementById('emailError');
+        const cvUploadContainer = document.getElementById('cvUploadContainer');
+        const cvUpload = document.getElementById('cvUpload');
+        const cvFileName = document.getElementById('cvFileName');
+        const passportUploadContainer = document.getElementById('passportUploadContainer');
+        const passportUpload = document.getElementById('passportUpload');
+        const passportFileName = document.getElementById('passportFileName');
+        const checkStatusBtn = document.getElementById('checkStatusBtn');
+        const statusInput = document.getElementById('statusInput');
+        const statusResult = document.getElementById('statusResult');
+        const statusTitle = document.getElementById('statusTitle');
+        const statusMessage = document.getElementById('statusMessage');
+        const statusDetails = document.getElementById('statusDetails');
+        const adminDashboard = document.getElementById('adminDashboard');
+        const applicantsTableBody = document.getElementById('applicantsTableBody');
+        const exportBtn = document.getElementById('exportBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const successPage = document.getElementById('successPage');
+        const applicationIdDisplay = document.getElementById('applicationIdDisplay');
+        const whatsappBtn = document.getElementById('whatsappBtn');
+        const mobileToggle = document.querySelector('.mobile-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        const langButtons = document.querySelectorAll('.lang-btn');
+        
+        // File upload preview
+        cvUploadContainer.addEventListener('click', () => cvUpload.click());
+        cvUpload.addEventListener('change', function() {
+            if(this.files.length > 0) {
+                cvFileName.textContent = this.files[0].name;
+            } else {
+                cvFileName.textContent = '';
+            }
+        });
+        
+        passportUploadContainer.addEventListener('click', () => passportUpload.click());
+        passportUpload.addEventListener('change', function() {
+            if(this.files.length > 0) {
+                passportFileName.textContent = this.files[0].name;
+            } else {
+                passportFileName.textContent = '';
+            }
+        });
+        
+        // Check for duplicate email
+        emailInput.addEventListener('blur', function() {
+            const email = this.value.trim();
+            if(email) {
+                const existingApp = applications.find(app => app.email === email);
+                if(existingApp) {
+                    emailError.style.display = 'block';
+                } else {
+                    emailError.style.display = 'none';
+                }
+            }
+        });
+        
+        // Form submission
+        jobApplicationForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Check for duplicate email
+            const email = emailInput.value.trim();
+            const existingApp = applications.find(app => app.email === email);
+            if(existingApp) {
+                emailError.style.display = 'block';
+                emailInput.focus();
+                return;
+            }
+            
+            // Generate application ID
+            const year = new Date().getFullYear();
+            const appId = `LUX-${year}-${String(nextId).padStart(6, '0')}`;
+            
+            // Create application object
+            const application = {
+                id: nextId,
+                applicationId: appId,
+                fullName: document.getElementById('fullName').value,
+                email: email,
+                phone: document.getElementById('phone').value,
+                country: document.getElementById('country').value,
+                city: document.getElementById('city').value,
+                job: document.getElementById('job').value,
+                cvFile: cvUpload.files[0] ? cvUpload.files[0].name : '',
+                passportFile: passportUpload.files[0] ? passportUpload.files[0].name : '',
+                coverLetter: document.getElementById('coverLetter').value,
+                status: 'Under Review',
+                dateApplied: new Date().toISOString().split('T')[0],
+                timestamp: new Date().toISOString()
+            };
+            
+            // Add to applications array
+            applications.push(application);
+            nextId++;
+            
+            // Save to localStorage
+            localStorage.setItem('luxrecruit_applications', JSON.stringify(applications));
+            
+            // Send notifications (simulated)
+            sendAdminNotifications(application);
+            
+            // Show success page
+            showSuccessPage(application);
+            
+            // Reset form
+            jobApplicationForm.reset();
+            cvFileName.textContent = '';
+            passportFileName.textContent = '';
+            emailError.style.display = 'none';
+        });
+        
+        // Show success page with application details
+        function showSuccessPage(application) {
+            document.querySelector('.main-content').style.display = 'none';
+            document.querySelector('.status-checker').style.display = 'none';
+            successPage.style.display = 'block';
+            
+            applicationIdDisplay.textContent = application.applicationId;
+            
+            // Setup WhatsApp button
+            const whatsappMessage = `Hello Jecinta, my name is ${application.fullName} and I applied for ${application.job} in Luxembourg. My Application ID is ${application.applicationId}.`;
+            const encodedMessage = encodeURIComponent(whatsappMessage);
+            whatsappBtn.href = `https://wa.me/254103387012?text=${encodedMessage}`;
+        }
+        
+        // Check application status
+        checkStatusBtn.addEventListener('click', function() {
+            const input = statusInput.value.trim();
+            if(!input) {
+                alert('Please enter your Application ID or Email');
+                return;
+            }
+            
+            // Find application by ID or email
+            const application = applications.find(app => 
+                app.applicationId === input || app.email === input
+            );
+            
+            if(application) {
+                statusResult.style.display = 'block';
+                statusResult.className = `status-result ${application.status.toLowerCase().replace(' ', '-')}`;
+                
+                statusTitle.textContent = `Application: ${application.applicationId}`;
+                statusMessage.textContent = `Status: ${application.status}`;
+                statusDetails.innerHTML = `
+                    <strong>Details:</strong><br>
+                    Name: ${application.fullName}<br>
+                    Job: ${application.job}<br>
+                    Date Applied: ${application.dateApplied}<br>
+                    ${application.status === 'Approved' ? 'Our team will contact you shortly for next steps.' : ''}
+                    ${application.status === 'Rejected' ? 'Thank you for your application. We encourage you to apply for other positions in the future.' : ''}
+                    ${application.status === 'Under Review' ? 'Your application is being reviewed. Check back in 3-5 business days for updates.' : ''}
+                `;
+            } else {
+                statusResult.style.display = 'block';
+                statusResult.className = 'status-result';
+                statusResult.style.backgroundColor = '#f8f9fa';
+                statusResult.style.borderLeft = '4px solid var(--gray-color)';
+                
+                statusTitle.textContent = 'Application Not Found';
+                statusMessage.textContent = 'No application found with the provided ID or email.';
+                statusDetails.textContent = 'Please check your information and try again.';
+            }
+        });
+        
+        // Admin login simulation
+        function checkAdminLogin() {
+            if(isAdminLoggedIn) {
+                showAdminDashboard();
+            }
+        }
+        
+        // Show admin dashboard
+        function showAdminDashboard() {
+            adminDashboard.style.display = 'block';
+            populateApplicantsTable();
+        }
+        
+        // Populate applicants table
+        function populateApplicantsTable() {
+            applicantsTableBody.innerHTML = '';
+            
+            applications.forEach(application => {
+                const row = document.createElement('tr');
+                
+                // Format date
+                const date = new Date(application.timestamp);
+                const formattedDate = `${date.getDate().toString().padStart(2, '0')}/${(date.getMonth()+1).toString().padStart(2, '0')}/${date.getFullYear()}`;
+                
+                row.innerHTML = `
+                    <td>${application.applicationId}</td>
+                    <td>${application.fullName}</td>
+                    <td>${application.email}</td>
+                    <td>${application.phone}</td>
+                    <td>${application.country}</td>
+                    <td>${application.job}</td>
+                    <td>${formattedDate}</td>
+                    <td><span class="status-badge status-${application.status.toLowerCase().replace(' ', '-')}">${application.status}</span></td>
+                    <td class="action-buttons">
+                        <button class="btn-action btn-download" data-id="${application.id}" data-file="cv">
+                            <i class="fas fa-download"></i> CV
+                        </button>
+                        ${application.passportFile ? 
+                            `<button class="btn-action btn-download" data-id="${application.id}" data-file="passport">
+                                <i class="fas fa-download"></i> Passport
+                            </button>` : ''
+                        }
+                        <button class="btn-action btn-change-status" data-id="${application.id}">
+                            <i class="fas fa-edit"></i> Status
+                        </button>
+                    </td>
+                `;
+                
+                applicantsTableBody.appendChild(row);
+            });
+            
+            // Add event listeners to action buttons
+            document.querySelectorAll('.btn-download').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    const fileType = this.getAttribute('data-file');
+                    downloadFile(id, fileType);
+                });
+            });
+            
+            document.querySelectorAll('.btn-change-status').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    changeStatus(id);
+                });
+            });
+        }
+        
+        // Simulate file download
+        function downloadFile(appId, fileType) {
+            const application = applications.find(app => app.id === appId);
+            if(application) {
+                const fileName = fileType === 'cv' ? application.cvFile : application.passportFile;
+                alert(`Downloading ${fileName}...\n\nIn a real system, this would download the actual file from the server.`);
+            }
+        }
+        
+        // Change applicant status
+        function changeStatus(appId) {
+            const application = applications.find(app => app.id === appId);
+            if(application) {
+                const newStatus = prompt(`Change status for ${application.fullName} (${application.applicationId}):\n\nEnter: Under Review, Approved, or Rejected`, application.status);
+                
+                if(newStatus && ['Under Review', 'Approved', 'Rejected'].includes(newStatus)) {
+                    application.status = newStatus;
+                    localStorage.setItem('luxrecruit_applications', JSON.stringify(applications));
+                    populateApplicantsTable();
+                    alert(`Status updated to: ${newStatus}`);
+                } else if(newStatus) {
+                    alert('Invalid status. Please enter: Under Review, Approved, or Rejected');
+                }
+            }
+        }
+        
+        // Export to Excel
+        exportBtn.addEventListener('click', function() {
+            // Create CSV content
+            let csvContent = "Application ID,Name,Email,Phone,Country,Job Applied,Date Applied,Status\n";
+            
+            applications.forEach(app => {
+                csvContent += `"${app.applicationId}","${app.fullName}","${app.email}","${app.phone}","${app.country}","${app.job}","${app.dateApplied}","${app.status}"\n`;
+            });
+            
+            // Create download link
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.setAttribute('href', url);
+            link.setAttribute('download', `luxrecruit_applications_${new Date().toISOString().split('T')[0]}.csv`);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            alert(`Exported ${applications.length} applications to CSV file.`);
+        });
+        
+        // Admin logout
+        logoutBtn.addEventListener('click', function() {
+            localStorage.setItem('luxrecruit_admin', 'false');
+            isAdminLoggedIn = false;
+            adminDashboard.style.display = 'none';
+            alert('Logged out successfully.');
+        });
+        
+        // Simulate admin notifications
+        function sendAdminNotifications(application) {
+            console.log(`Admin notification: New application from ${application.fullName} for ${application.job}`);
+            console.log(`Email sent to admin with CV attachment simulation`);
+            console.log(`SMS sent to admin: New app #${application.applicationId} from ${application.fullName}`);
+            
+            // In a real system, you would send actual emails and SMS here
+        }
+        
+        // Mobile navigation toggle
+        mobileToggle.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+        });
+        
+        // Language switcher
+        langButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const lang = this.getAttribute('data-lang');
+                
+                langButtons.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                // In a real implementation, you would change all text content
+                alert(`Language switched to ${lang === 'en' ? 'English' : 'French'}. In a real system, all text would be translated.`);
+            });
+        });
+        
+        // Admin login simulation (for demo purposes)
+        // In a real app, this would have proper authentication
+        document.addEventListener('keydown', function(e) {
+            // Secret key combination to show admin panel (Ctrl+Shift+A)
+            if(e.ctrlKey && e.shiftKey && e.key === 'A') {
+                const password = prompt('Enter admin password:');
+                // For demo, password is "admin123"
+                if(password === 'admin123') {
+                    localStorage.setItem('luxrecruit_admin', 'true');
+                    isAdminLoggedIn = true;
+                    showAdminDashboard();
+                    alert('Admin login successful!');
+                } else {
+                    alert('Incorrect password');
+                }
+            }
+        });
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAdminLogin();
+            
+            // Add some sample data for demo
+            if(applications.length === 0) {
+                applications = [
+                    {
+                        id: 1,
+                        applicationId: 'LUX-2026-000001',
+                        fullName: 'John Doe',
+                        email: 'john@example.com',
+                        phone: '+254712345678',
+                        country: 'Kenya',
+                        city: 'Nairobi',
+                        job: 'Chefs',
+                        cvFile: 'john_cv.pdf',
+                        passportFile: 'john_passport.jpg',
+                        coverLetter: 'Experienced chef with 5 years in European cuisine.',
+                        status: 'Under Review',
+                        dateApplied: '2026-01-15',
+                        timestamp: '2026-01-15T10:30:00Z'
+                    },
+                    {
+                        id: 2,
+                        applicationId: 'LUX-2026-000002',
+                        fullName: 'Jane Smith',
+                        email: 'jane@example.com',
+                        phone: '+254723456789',
+                        country: 'Uganda',
+                        city: 'Kampala',
+                        job: 'Health Care Workers',
+                        cvFile: 'jane_cv.pdf',
+                        passportFile: '',
+                        coverLetter: 'Registered nurse with ICU experience.',
+                        status: 'Approved',
+                        dateApplied: '2026-01-10',
+                        timestamp: '2026-01-10T14:20:00Z'
+                    },
+                    {
+                        id: 3,
+                        applicationId: 'LUX-2026-000003',
+                        fullName: 'Robert Johnson',
+                        email: 'robert@example.com',
+                        phone: '+254734567890',
+                        country: 'Tanzania',
+                        city: 'Dar es Salaam',
+                        job: 'Truck Drivers',
+                        cvFile: 'robert_cv.pdf',
+                        passportFile: 'robert_passport.pdf',
+                        coverLetter: 'Class C license with 8 years experience.',
+                        status: 'Rejected',
+                        dateApplied: '2026-01-05',
+                        timestamp: '2026-01-05T09:15:00Z'
+                    }
+                ];
+                nextId = 4;
+                localStorage.setItem('luxrecruit_applications', JSON.stringify(applications));
+            }
+        });
+    </script>
+</body>
+</html>
